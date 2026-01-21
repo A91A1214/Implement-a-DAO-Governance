@@ -1,0 +1,38 @@
+version: '3.8'
+
+services:
+  node:
+    build: .
+    volumes:
+      - .:/app
+    command: npx hardhat node
+    ports:
+      - "8545:8545"
+    networks:
+      - dao-network
+
+  test:
+    build: .
+    volumes:
+      - .:/app
+    command: sh -c "npx hardhat compile && npx hardhat test"
+    depends_on:
+      - node
+    networks:
+      - dao-network
+
+  deploy:
+    build: .
+    volumes:
+      - .:/app
+    command: sh -c "npx hardhat compile && npx hardhat run scripts/deploy.js --network localhost"
+    depends_on:
+      - node
+    environment:
+      - RPC_URL=http://node:8545
+    networks:
+      - dao-network
+
+networks:
+  dao-network:
+    driver: bridge

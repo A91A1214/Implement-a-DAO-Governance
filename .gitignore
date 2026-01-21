@@ -1,0 +1,12 @@
+node_modules
+.env
+coverage
+coverage.json
+typechain
+typechain-types
+artifacts
+cache
+test-results.xml
+.idea
+.vscode
+.DS_Store
